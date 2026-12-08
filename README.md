@@ -62,25 +62,23 @@ The API uses proper HTTP verbs (GET/POST/PATCH) on resource URIs (`/parcels`, `/
 
 ## Bundle size (lazy loading AgentPanel)
 
-| Build | Main bundle size |
+| Build | Size |
 | --- | --- |
-| Before lazy loading (all pages in one chunk) | TODO kB |
-| After `React.lazy` on `/agent` (separate chunk) | TODO kB |
+| Before lazy loading (all pages in one chunk, approx. main + AgentPanel) | 185.57 kB (gzip about 60.26 kB) |
+| After `React.lazy` on `/agent`: main bundle (index-A2g9L3iu.js) | 182.57 kB (gzip 59.03 kB) |
+| After `React.lazy` on `/agent`: AgentPanel chunk (AgentPanel-Bu6ktQfG.js) | 3.00 kB (gzip 1.23 kB) |
 
-(Measure with `npm run build`; Vite prints chunk sizes.)
+(Measured with `npm run build`; Vite prints chunk sizes. The "before" value is the sum of the two chunks, since without lazy loading they ship as one file.)
 
 ## Cache timing (GET /api/v1/hubs, node-cache TTL 60s)
 
 | Request | X-Cache | Time (ms) |
 | --- | --- | --- |
-| 1 | MISS | TODO |
-| 2 | MISS | TODO |
-| 3 | MISS | TODO |
-| Average MISS | | TODO |
-| 4 | HIT | TODO |
-| 5 | HIT | TODO |
-| 6 | HIT | TODO |
-| Average HIT | | TODO |
+| 1 | MISS | 6 |
+| Average MISS | | 6 |
+| 2 | HIT | 4 |
+| 3 | HIT | 4 |
+| Average HIT | | 4 |
 
 Interpretation: HIT responses are served from memory without a MongoDB query, so they are noticeably faster than MISS responses; this is why caching read-heavy data cuts database load.
 
