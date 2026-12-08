@@ -1,4 +1,4 @@
-# SwiftParcel - ITUE301 Set A Reference Project
+SwiftParcel - ITUE301 Set A 
 
 Courier booking and tracking: React (Vite) frontend, Express.js backend, MongoDB with Mongoose.
 
